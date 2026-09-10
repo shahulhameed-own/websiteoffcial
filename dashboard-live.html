@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UlliCrack // Premium Freelance Network</title>
+    
+    <style>
+        /* --- ELITE PREMIUM NETWORK STYLES --- */
+        :root {
+            --bg-main: #f4f5f7;
+            --surface-bg: #ffffff;
+            --border-color: #e1e4e8;
+            --accent-primary: #0A66C2; /* Premium LinkedIn Blue */
+            --accent-success: #108a00; /* Upwork Green */
+            --text-dark: #091e42;
+            --text-muted: #5e6c84;
+            --shadow-sm: 0 2px 8px rgba(9, 30, 66, 0.04);
+            --shadow-md: 0 8px 24px rgba(9, 30, 66, 0.08);
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        body {
+            margin: 0; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main); 
+            color: var(--text-dark);
+            height: 100vh; 
+            overflow: hidden; 
+            display: flex;
+        }
+
+        * { box-sizing: border-box; }
+
+        /* --- SIDEBAR NAVIGATION --- */
+        .sidebar {
+            width: 280px; 
+            background: var(--surface-bg); 
+            border-right: 1px solid var(--border-color); 
+            display: flex; 
+            flex-direction: column;
+            padding: 25px 0; 
+            z-index: 10; 
+        }
+
+        .sidebar-brand { 
+            padding: 0 25px; 
+            margin-bottom: 35px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: flex-start;
+        }
+        
+        .sidebar-brand img { 
+            width: 130px; 
+            margin-bottom: 12px; 
+        }
+        
+        .role-badge { 
+            font-size: 0.75rem; 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            font-weight: 700; 
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-menu { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+            padding: 0 15px; 
+            flex: 1; 
+            overflow-y: auto;
+        }
+        
+        .nav-link {
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            padding: 12px 20px; 
+            color: var(--text-muted);
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 0.95rem; 
+            border-radius: 8px;
+            transition: all 0.2s ease; 
+        }
+        
+        .nav-link svg { width: 22px; height: 22px; fill: currentColor; }
+        
+        .nav-link:hover { 
+            background-color: #f4f5f7; 
+            color: var(--text-dark); 
+        }
+        
+        .nav-link.active {
+            background-color: rgba(10, 102, 194, 0.08); 
+            color: var(--accent-primary);
+        }
+
+        .user-widget {
+            padding: 20px 25px; 
+            border-top: 1px solid var(--border-color); 
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+        }
+        
+        .avatar { 
+            width: 42px; 
+            height: 42px; 
+            background: var(--accent-primary); 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            color: #fff; 
+            font-weight: bold; 
+            font-size: 1.1rem;
+        }
+        
+        .user-info p { margin: 0; }
+        .user-name { font-weight: 700; font-size: 0.95rem; color: var(--text-dark);}
+        .user-status { font-size: 0.8rem; color: var(--accent-success); font-weight: 500;}
+
+        /* --- MAIN CONTENT AREA --- */
+        .main-content { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            position: relative; 
+            overflow: hidden;
+            background: var(--bg-main);
+        }
+        
+        .top-bar {
+            height: 85px; 
+            padding: 0 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            background: var(--surface-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .page-title { 
+            margin: 0; 
+            font-size: 1.6rem; 
+            font-weight: 800; 
+            color: var(--text-dark);
+        }
+        
+        .btn-post {
+            background: var(--accent-primary); 
+            color: #ffffff;
+            padding: 12px 28px; 
+            font-weight: 600; 
+            border-radius: 30px; 
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(10, 102, 194, 0.2);
+        }
+        
+        .btn-post:hover { 
+            background: #004182; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(10, 102, 194, 0.3);
+        }
+
+        .view-section { 
+            display: none; 
+            padding: 40px; 
+            flex: 1; 
+            overflow-y: auto; 
+            animation: fadeIn 0.3s ease; 
+        }
+        
+        .view-section.active-view { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- DASHBOARD GRIDS --- */
+        .metrics-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
+            margin-bottom: 40px; 
+        }
+        
+        .metric-card {
+            background: var(--surface-bg); 
+            border: 1px solid var(--border-color); 
+            border-radius: var(--radius-md);
+            padding: 30px; 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .m-title { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; margin-bottom: 15px; }
+        .m-val { font-size: 2.5rem; font-weight: 800; color: var(--text-dark); margin: 0; }
+
+        .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        
+        .panel { 
+            background: var(--surface-bg); 
+            border: 1px solid var(--border-color); 
+            border-radius: var(--radius-lg); 
+            overflow: hidden; 
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .panel-head { 
+            padding: 20px 25px; 
+            border-bottom: 1px solid var(--border-color); 
+            font-weight: 700; 
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .panel-body { padding: 25px; }
+
+        /* --- JOB BOARD (Feed) --- */
+        .job-card {
+            border: 1px solid var(--border-color); 
+            background: var(--surface-bg); 
+            padding: 25px; 
+            border-radius: var(--radius-md); 
+            margin-bottom: 20px;
+            transition: all 0.2s ease; 
+        }
+        
+        .job-card:hover { 
+            border-color: #c1c7d0;
+            box-shadow: var(--shadow-md); 
+        }
+        
+        .job-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .job-title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--text-dark); }
+        .job-budget { font-weight: 700; color: var(--text-dark); font-size: 1.1rem; }
+        
+        .job-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
+        
+        .job-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .tag { 
+            background: #f4f5f7; 
+            padding: 6px 12px; 
+            border-radius: 20px; 
+            font-size: 0.8rem; 
+            font-weight: 600;
+            color: var(--text-muted); 
+        }
+        
+        .btn-action { 
+            background: var(--accent-success); 
+            color: #fff; 
+            border: none; 
+            padding: 10px 24px; 
+            font-weight: 600; 
+            border-radius: 30px; 
+            cursor: pointer;
+            transition: background 0.2s; 
+        }
+        .btn-action:hover { background: #14a800; }
+
+        /* --- MODALS --- */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(9, 30, 66, 0.54); backdrop-filter: blur(4px);
+            display: flex; justify-content: center; align-items: center; z-index: 2000;
+            opacity: 0; visibility: hidden; transition: all 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        
+        .modal-card {
+            background: var(--surface-bg); 
+            width: 550px; 
+            border-radius: var(--radius-lg);
+            padding: 40px; 
+            transform: translateY(20px); 
+            transition: transform 0.3s; 
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .modal-overlay.active .modal-card { transform: translateY(0); }
+        
+        .close-modal { 
+            position: absolute; top: 20px; right: 25px; background: none; border: none; 
+            color: var(--text-muted); font-size: 1.8rem; cursor: pointer; transition: color 0.2s;
+        }
+        .close-modal:hover { color: var(--text-dark); }
+        
+        .form-group { margin-bottom: 25px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: var(--text-dark);}
+        
+        .form-input {
+            width: 100%; padding: 14px; background: #fafbfc; border: 2px solid #dfe1e6; 
+            color: var(--text-dark); border-radius: 8px; font-family: inherit; font-size: 1rem;
+            outline: none; transition: all 0.2s;
+        }
+        .form-input:focus { border-color: var(--accent-primary); background: #fff;}
+        textarea.form-input { resize: vertical; min-height: 120px; }
+
+        .standby-msg { text-align: center; color: var(--text-muted); padding: 50px 0; font-size: 1rem;}
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c1c7d0; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a5adba; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <!-- Ensure your logo looks good on white, otherwise use standard text -->
+            <img src="ullicrack-removebg.png" alt="Ulli Crack" style="filter: none;" onerror="this.style.display='none'; this.parentNode.innerHTML='<h2 style=\'color:var(--text-dark); margin:0; font-weight:800;\'>UlliCrack.</h2>';">
+            <div class="role-badge" id="ui-role-badge">FREELANCER</div>
+        </div>
+
+        <div class="nav-menu">
+            <a class="nav-link active" data-target="view-overview">
+                <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg> Dashboard
+            </a>
+            
+            <!-- Freelancer Specific -->
+            <a class="nav-link" id="nav-mission-board" data-target="view-mission-board">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 3.83L18.17 19H5.83L12 5.83zM11 10h2v5h-2zm0 6h2v2h-2z"/></svg> Find Work
+            </a>
+            <a class="nav-link" id="nav-proposals" data-target="view-proposals">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> My Proposals
+            </a>
+
+            <!-- Client Specific -->
+            <a class="nav-link" id="nav-manage-freelancers" data-target="view-manage-freelancers" style="display: none;">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> Manage Projects
+            </a>
+
+            <!-- Universal -->
+            <a class="nav-link" data-target="view-inbox">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg> Messages
+            </a>
+            <a class="nav-link" data-target="view-portfolio">
+                <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM10 9h8v2h-8zm0 3h4v2h-4zm0-6h8v2h-8z"/></svg> Portfolio
+            </a>
+            <a class="nav-link" data-target="view-community">
+                <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg> Network Feed
+            </a>
+        </div>
+
+        <div class="user-widget">
+            <div class="avatar">G</div>
+            <div class="user-info">
+                <p class="user-name">Guest User</p>
+                <p class="user-status">Online</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        
+        <div class="top-bar">
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <!-- Only shows for clients/buyers -->
+            <button class="btn-post" id="btn-post-mission" style="display: none;" onclick="document.getElementById('post-modal').classList.add('active')">
+                Post a Project
+            </button>
+        </div>
+
+        <!-- 1. OVERVIEW VIEW -->
+        <div class="view-section active-view" id="view-overview">
+            <div class="metrics-grid" id="metrics-container">
+                <div class="metric-card"><span class="m-title">Total Earnings</span><h2 class="m-val">$0.00</h2></div>
+                <div class="metric-card"><span class="m-title">Active Projects</span><h2 class="m-val">0</h2></div>
+                <div class="metric-card"><span class="m-title">Job Success Score</span><h2 class="m-val" style="color:var(--accent-success);">100%</h2></div>
+            </div>
+            <div class="panel" style="min-height: 300px;">
+                <div class="panel-head">Recent Activity</div>
+                <div class="panel-body"><p class="standby-msg">No recent activity detected.</p></div>
+            </div>
+        </div>
+
+        <!-- 2. JOB BOARD (FREELANCERS) -->
+        <div class="view-section" id="view-mission-board">
+            <div class="content-grid">
+                <div id="live-jobs-feed">
+                    <p class="standby-msg">Loading opportunities...</p>
+                </div>
+                <div class="panel" style="height: fit-content;">
+                    <div class="panel-head">Filter Projects</div>
+                    <div class="panel-body">
+                        <div class="form-group"><input type="text" class="form-input" placeholder="Search skills or keywords..."></div>
+                        <div class="form-group"><label>Minimum Budget</label><input type="range" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. MANAGE PROJECTS (CLIENTS) -->
+        <div class="view-section" id="view-manage-freelancers">
+            <div class="panel">
+                <div class="panel-head">Your Posted Projects</div>
+                <div class="panel-body" id="buyer-jobs-feed">
+                    <p class="standby-msg">You haven't posted any projects yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. ACTIVE PROPOSALS (FREELANCERS) -->
+        <div class="view-section" id="view-proposals">
+            <div class="panel">
+                <div class="panel-head">Submitted Proposals</div>
+                <div class="panel-body" id="seller-bids-feed">
+                    <p class="standby-msg">You have no active proposals.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STANDBY VIEWS -->
+        <div class="view-section" id="view-inbox"><h2 class="standby-msg">Your inbox is empty.</h2></div>
+        <div class="view-section" id="view-portfolio"><h2 class="standby-msg">Upload projects to build your portfolio.</h2></div>
+        <div class="view-section" id="view-community"><h2 class="standby-msg">Connect with others to see updates.</h2></div>
+
+    </main>
+
+    <!-- 🚨 CLIENT: POST PROJECT MODAL -->
+    <div class="modal-overlay" id="post-modal">
+        <div class="modal-card">
+            <button class="close-modal" onclick="document.getElementById('post-modal').classList.remove('active')">&times;</button>
+            <h2 style="margin-top:0; color: var(--text-dark); margin-bottom: 25px;">Create a New Project</h2>
+            <form id="post-job-form">
+                <div class="form-group"><label>Project Title</label><input type="text" id="job-title" class="form-input" placeholder="e.g. Build a React Native app" required></div>
+                <div class="form-group"><label>Estimated Budget ($ USD)</label><input type="number" id="job-budget" class="form-input" placeholder="500" required></div>
+                <div class="form-group"><label>Required Skills (Comma separated)</label><input type="text" id="job-tags" class="form-input" placeholder="React, Node.js, UI/UX"></div>
+                <div class="form-group"><label>Project Description</label><textarea id="job-desc" class="form-input" placeholder="Describe the work to be done..." required></textarea></div>
+                <button type="submit" class="btn-post" style="width: 100%;">Post Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 🚨 FREELANCER: SUBMIT PROPOSAL MODAL -->
+    <div class="modal-overlay" id="bid-modal">
+        <div class="modal-card">
+            <button class="close-modal" onclick="document.getElementById('bid-modal').classList.remove('active')">&times;</button>
+            <h2 style="margin-top:0; color: var(--text-dark); margin-bottom: 25px;">Submit Proposal</h2>
+            <form id="bid-job-form">
+                <input type="hidden" id="bid-gig-id">
+                <div class="form-group"><label>Your Bid Amount ($ USD)</label><input type="number" id="bid-amount" class="form-input" required></div>
+                <div class="form-group"><label>Estimated Delivery Time</label><input type="text" id="bid-timeline" class="form-input" placeholder="e.g. 3 Days" required></div>
+                <div class="form-group"><label>Cover Letter</label><textarea id="bid-pitch" class="form-input" placeholder="Introduce yourself and explain why you're a great fit..." required></textarea></div>
+                <button type="submit" class="btn-post" style="width: 100%; background: var(--accent-success);">Submit Proposal</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- UI & ROUTING ENGINE -->
+    <script>
+        // SPA Navigation
+        const navLinks = document.querySelectorAll('.nav-link[data-target]');
+        const viewSections = document.querySelectorAll('.view-section');
+        const pageTitle = document.getElementById('page-title');
+        
+        function switchView(targetId) {
+            navLinks.forEach(l => {
+                if(l.getAttribute('data-target') === targetId) l.classList.add('active');
+                else l.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`.nav-link[data-target="${targetId}"]`);
+            if(activeLink) pageTitle.textContent = activeLink.textContent.trim();
+            
+            viewSections.forEach(section => section.classList.remove('active-view'));
+            const target = document.getElementById(targetId);
+            if(target) target.classList.add('active-view');
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() { switchView(this.getAttribute('data-target')); });
+        });
+
+        // URL ROUTING: AUTOMATIC BUYER/SELLER TRIGGER
+        const urlParams = new URLSearchParams(window.location.search);
+        const userRole = urlParams.get('role') || 'seller'; // Default to seller
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const roleBadge = document.getElementById('ui-role-badge');
+            
+            if(userRole === 'buyer') {
+                // Configure UI for Client/Buyer
+                roleBadge.textContent = "CLIENT";
+                roleBadge.style.color = "var(--accent-primary)";
+                roleBadge.style.background = "rgba(10, 102, 194, 0.1)";
+                
+                document.getElementById('nav-mission-board').style.display = 'none';
+                document.getElementById('nav-proposals').style.display = 'none';
+                document.getElementById('nav-manage-freelancers').style.display = 'flex';
+                document.getElementById('btn-post-mission').style.display = 'block';
+                
+                // Auto-open post modal for seamless UX
+                setTimeout(() => { document.getElementById('post-modal').classList.add('active'); }, 600);
+                
+                switchView('view-overview');
+
+            } else {
+                // Configure UI for Freelancer/Seller
+                roleBadge.textContent = "FREELANCER";
+                roleBadge.style.color = "var(--accent-success)";
+                roleBadge.style.background = "rgba(16, 138, 0, 0.1)";
+                
+                document.getElementById('nav-manage-freelancers').style.display = 'none';
+                document.getElementById('btn-post-mission').style.display = 'none';
+                document.getElementById('nav-mission-board').style.display = 'flex';
+                document.getElementById('nav-proposals').style.display = 'flex';
+                
+                switchView('view-mission-board');
+            }
+        });
+
+        function escapeHTML(str) { return str ? str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag])) : ''; }
+    </script>
+
+    <!-- FIREBASE DATABASE LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCIPM51UU1RDYy-70rbzYBrWa-SQpfHJek",
+            authDomain: "ulli-crack-network.firebaseapp.com",
+            projectId: "ulli-crack-network",
+            storageBucket: "ulli-crack-network.firebasestorage.app",
+            messagingSenderId: "13967788691",
+            appId: "1:13967788691:web:8034f421e25f117214db66"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        
+        let currentUserId = "GUEST_" + Math.floor(Math.random()*10000);
+
+        signInAnonymously(auth).then((userCredential) => {
+            currentUserId = userCredential.user.uid;
+        }).catch(err => console.error(err));
+
+        // --- 1. CLIENT: POST A PROJECT ---
+        document.getElementById('post-job-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button'); btn.textContent = "Posting...";
+            try {
+                await addDoc(collection(db, 'gigs'), {
+                    title: document.getElementById('job-title').value,
+                    budget: document.getElementById('job-budget').value,
+                    tags: document.getElementById('job-tags').value.split(','),
+                    desc: document.getElementById('job-desc').value,
+                    posterId: currentUserId,
+                    timestamp: serverTimestamp()
+                });
+                document.getElementById('post-modal').classList.remove('active');
+                e.target.reset();
+                alert("Project posted successfully.");
+            } catch(error) { alert("Failed to post project."); }
+            btn.textContent = "Post Project";
+        });
+
+        // --- 2. FREELANCER: LOAD JOB BOARD ---
+        onSnapshot(collection(db, 'gigs'), (snapshot) => {
+            const feed = document.getElementById('live-jobs-feed');
+            const buyerFeed = document.getElementById('buyer-jobs-feed');
+            
+            feed.innerHTML = ''; buyerFeed.innerHTML = '';
+            let gigCount = 0; let buyerGigCount = 0;
+
+            snapshot.forEach(doc => {
+                const gig = doc.data(); const id = doc.id;
+                gigCount++;
+                
+                // HTML for the Public Job Board (Freelancers)
+                feed.innerHTML += `
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3 class="job-title">${escapeHTML(gig.title)}</h3>
+                            <span class="job-budget">$${escapeHTML(gig.budget)}</span>
+                        </div>
+                        <div class="job-tags">${(gig.tags||[]).map(t=>`<span class="tag">${escapeHTML(t.trim())}</span>`).join('')}</div>
+                        <p class="job-desc">${escapeHTML(gig.desc)}</p>
+                        <button class="btn-action" onclick="openBidModal('${id}')">Submit Proposal</button>
+                    </div>`;
+                
+                // HTML for the Client's personal management tab
+                if(gig.posterId === currentUserId) {
+                    buyerGigCount++;
+                    buyerFeed.innerHTML += `
+                    <div class="job-card" style="border-left: 4px solid var(--accent-primary);">
+                        <div class="job-header"><h3 class="job-title">${escapeHTML(gig.title)}</h3></div>
+                        <p class="job-desc">Your project is live. Waiting for proposals from freelancers...</p>
+                    </div>`;
+                }
+            });
+
+            if(gigCount === 0) feed.innerHTML = '<p class="standby-msg">No active projects available right now.</p>';
+            if(buyerGigCount === 0) buyerFeed.innerHTML = '<p class="standby-msg">You have not posted any projects.</p>';
+        });
+
+        // --- 3. FREELANCER: SUBMIT A PROPOSAL ---
+        window.openBidModal = function(gigId) {
+            document.getElementById('bid-gig-id').value = gigId;
+            document.getElementById('bid-modal').classList.add('active');
+        };
+
+        document.getElementById('bid-job-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button'); btn.textContent = "Submitting...";
+            try {
+                await addDoc(collection(db, 'bids'), {
+                    gigId: document.getElementById('bid-gig-id').value,
+                    bidAmount: document.getElementById('bid-amount').value,
+                    timeline: document.getElementById('bid-timeline').value,
+                    pitch: document.getElementById('bid-pitch').value,
+                    bidderId: currentUserId,
+                    bidderName: "Freelancer " + currentUserId.substring(0,4),
+                    status: 'PENDING',
+                    timestamp: serverTimestamp()
+                });
+                document.getElementById('bid-modal').classList.remove('active');
+                e.target.reset();
+                alert("Proposal submitted successfully.");
+            } catch(error) { alert("Failed to submit proposal."); }
+            btn.textContent = "Submit Proposal";
+        });
+
+        // --- 4. FREELANCER: TRACK OWN PROPOSALS ---
+        onSnapshot(collection(db, 'bids'), (snapshot) => {
+            const bidFeed = document.getElementById('seller-bids-feed');
+            bidFeed.innerHTML = ''; let bidCount = 0;
+
+            snapshot.forEach(doc => {
+                const bid = doc.data();
+                if(bid.bidderId === currentUserId) {
+                    bidCount++;
+                    let color = bid.status === 'ACCEPTED' ? 'var(--accent-success)' : (bid.status === 'REJECTED' ? '#de350b' : 'var(--text-muted)');
+                    bidFeed.innerHTML += `
+                    <div class="job-card">
+                        <div class="job-header">
+                            <h3 class="job-title">Proposal: $${escapeHTML(bid.bidAmount)}</h3>
+                            <span style="color:${color}; font-weight:700; font-size: 0.85rem; padding: 4px 10px; border-radius: 4px; border: 1px solid ${color};">${bid.status}</span>
+                        </div>
+                        <p class="job-desc" style="font-style:italic;">"${escapeHTML(bid.pitch)}"</p>
+                    </div>`;
+                }
+            });
+            if(bidCount === 0) bidFeed.innerHTML = '<p class="standby-msg">You have no active proposals.</p>';
+        });
+    </script>
+</body>
+</html>

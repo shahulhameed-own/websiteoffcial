@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULLI CRACK // GOD MODE</title>
+    
+    <style>
+        /* --- ULTRA-DENSE HACKER TERMINAL --- */
+        body {
+            background-color: #030303;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(255, 0, 51, 0.05), transparent 50%),
+                linear-gradient(rgba(255, 0, 51, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 51, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 15px 15px, 15px 15px;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            height: 100vh;
+            color: #ff3333;
+            overflow: hidden;
+            font-size: 12px;
+        }
+
+        body * { cursor: none !important; box-sizing: border-box; }
+        
+        #custom-sprite-cursor {
+            position: fixed; top: 0; left: 0; width: 35px; height: 35px;
+            background-image: url('katana-cursor.png copy.png'); 
+            background-size: 200% 100%; background-position: left center;
+            background-repeat: no-repeat; z-index: 999999; pointer-events: none;
+            transform: translate(-10%, -10%); transition: transform 0.1s ease, opacity 0.2s ease;
+            filter: hue-rotate(-50deg) saturate(200%); 
+        }
+        #custom-sprite-cursor.action-active { background-position: right center; transform: translate(-50%, -50%) scale(1.2); }
+
+        .admin-container { display: flex; height: 100vh; width: 100vw; }
+
+        /* --- Compact Sidebar --- */
+        .sidebar {
+            width: 200px; background-color: rgba(5, 0, 0, 0.95); backdrop-filter: blur(5px);
+            border-right: 1px solid rgba(255, 0, 51, 0.3); display: flex; flex-direction: column; padding: 15px 0; z-index: 10;
+        }
+        .sidebar-brand { padding: 0 15px; margin-bottom: 25px; display: flex; flex-direction: column; gap: 5px; }
+        .sidebar-brand img { width: 120px; filter: invert(100%); align-self: flex-start; margin-left: 10px; }
+        .system-status { font-size: 0.65rem; color: #00ffcc; display: flex; align-items: center; gap: 5px; margin-left: 15px;}
+        .status-dot { width: 5px; height: 5px; background: #00ffcc; border-radius: 50%; box-shadow: 0 0 5px #00ffcc; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .nav-menu { display: flex; flex-direction: column; gap: 2px; padding: 0 10px; }
+        .nav-link {
+            display: flex; align-items: center; gap: 10px; padding: 8px 12px; color: #888;
+            text-decoration: none; font-weight: bold; font-size: 0.75rem; font-family: 'Segoe UI', sans-serif;
+            border-radius: 3px; transition: all 0.2s; text-transform: uppercase;
+        }
+        .nav-link svg { width: 14px; height: 14px; fill: currentColor; }
+        .nav-link:hover { background-color: rgba(255, 0, 51, 0.1); color: #ff3333; }
+        .nav-link.active { background-color: rgba(255, 0, 51, 0.2); color: #fff; border-left: 2px solid #ff3333; }
+
+        .user-profile-widget { margin-top: auto; padding: 12px 15px; border-top: 1px solid rgba(255, 0, 51, 0.2); display: flex; align-items: center; gap: 10px; font-family: 'Segoe UI', sans-serif; }
+        .avatar { width: 30px; height: 30px; border-radius: 3px; background-color: #ff3333; display: flex; justify-content: center; align-items: center; color: #000; font-weight: 900; font-size: 0.8rem;}
+        .user-info p { margin: 0; }
+        .user-name { font-weight: bold; color: #fff; font-size: 0.8rem;}
+        .user-role { font-size: 0.6rem; color: #ff3333; margin-top: 2px; letter-spacing: 1px;}
+
+        /* --- Main Content Area --- */
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 15px 20px; position: relative; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid rgba(255, 0, 51, 0.2); padding-bottom: 10px; }
+        .top-bar h1 { margin: 0; color: #fff; font-family: 'Segoe UI', sans-serif; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; }
+        .live-clock { font-size: 0.9rem; color: #ff3333; background: rgba(255,0,51,0.05); padding: 4px 8px; border: 1px solid rgba(255,0,51,0.2); border-radius: 3px; }
+
+        .view-section { display: none; flex-direction: column; flex: 1; animation: fadeIn 0.3s ease forwards; min-height: 0;}
+        .view-section.active-view { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- High-Density Panels --- */
+        .panel { background-color: rgba(8, 0, 0, 0.8); border: 1px solid rgba(255, 0, 51, 0.3); border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+        .panel-header { background-color: rgba(255, 0, 51, 0.15); padding: 8px 12px; border-bottom: 1px solid rgba(255, 0, 51, 0.3); font-weight: bold; color: #fff; font-family: 'Segoe UI', sans-serif; letter-spacing: 1px; font-size: 0.7rem; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase;}
+
+        .btn-mini { background: transparent; border: 1px solid; padding: 4px 8px; border-radius: 2px; font-family: inherit; font-size: 0.65rem; font-weight: bold; cursor: pointer; transition: all 0.2s; color: #fff; }
+        .btn-mini.reject { color: #ff3333; border-color: #ff3333; } .btn-mini.reject:hover { background: rgba(255,51,51,0.2); }
+        .btn-mini.approve { color: #00ffcc; border-color: #00ffcc; } .btn-mini.approve:hover { background: rgba(0,255,204,0.2); }
+        .btn-mini.action { color: #fff; border-color: #555; } .btn-mini.action:hover { border-color: #fff; }
+
+        /* --- VIEW 1: COMMAND CENTER ---*/
+        .cc-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
+        .cc-metric-card { background: rgba(15, 0, 5, 0.8); border: 1px solid rgba(255, 51, 51, 0.3); padding: 10px 15px; position: relative; border-left: 3px solid #ff3333; }
+        .cc-metric-header { display: flex; justify-content: space-between; align-items: center; color: #888; font-family: 'Segoe UI', sans-serif; font-size: 0.65rem; font-weight: bold; letter-spacing: 1px; margin-bottom: 5px; }
+        .cc-metric-value { color: #fff; font-size: 1.6rem; font-weight: 900; margin-bottom: 2px; text-shadow: 0 0 5px rgba(255,0,0,0.5); }
+        .cc-metric-sub { font-size: 0.6rem; font-family: 'Segoe UI', sans-serif; letter-spacing: 1px; }
+        .cc-metric-sub.positive { color: #00ffcc; } .cc-metric-sub.negative { color: #ff3333; }
+
+        .cc-middle-split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 15px; margin-bottom: 15px; height: 200px; }
+        .cc-matrix-container { flex: 1; position: relative; background: #020000; overflow: hidden; }
+        .cc-grid-overlay { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 51, 51, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 51, 51, 0.1) 1px, transparent 1px); background-size: 15px 15px; opacity: 0.5; }
+        .cc-node { position: absolute; width: 4px; height: 4px; background: #00ffcc; border-radius: 50%; box-shadow: 0 0 8px #00ffcc; animation: ccNodeBlink 2s infinite alternate; }
+        @keyframes ccNodeBlink { from { opacity: 0.2; } to { opacity: 1; } }
+
+        .cc-integrity-container { padding: 15px; display: flex; flex-direction: column; justify-content: center; gap: 12px; flex: 1; }
+        .cc-bar-group { display: flex; flex-direction: column; gap: 4px; }
+        .cc-bar-labels { display: flex; justify-content: space-between; color: #aaa; font-size: 0.7rem; font-family: 'Segoe UI', sans-serif; letter-spacing: 1px; }
+        .cc-bar-labels span:last-child { color: #fff; font-weight: bold; }
+        .cc-progress-track { width: 100%; height: 6px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+        .cc-progress-fill { height: 100%; background: linear-gradient(90deg, #aa0000, #ff3333); box-shadow: 0 0 10px #ff3333; transition: width 0.5s ease-in-out; }
+        .cc-progress-fill.green { background: linear-gradient(90deg, #005544, #00ffcc); box-shadow: 0 0 10px #00ffcc; }
+
+        .cc-terminal-panel { flex: 1; min-height: 150px; }
+        .cc-terminal-feed { padding: 10px; overflow-y: auto; height: 100%; font-size: 0.7rem; line-height: 1.4; }
+        .log-row { margin-bottom: 2px; padding-left: 6px; border-left: 2px solid #555; }
+        .log-time { color: #666; margin-right: 8px; }
+        .log-hex { color: #00ffcc; margin-right: 8px; opacity: 0.7;}
+        .log-msg { color: #ccc; }
+        .log-row.log-warn { border-left-color: #ffaa00; } .log-row.log-warn .log-msg { color: #ffaa00; }
+        .log-row.log-crit { border-left-color: #ff3333; background: rgba(255,51,51,0.1); } .log-row.log-crit .log-msg { color: #ff3333; font-weight: bold; }
+
+        /* --- VIEW 2: USER DATABASE ---*/
+        .db-search-bar { display: flex; gap: 10px; margin-bottom: 15px; }
+        .db-search { flex: 1; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,0,51,0.3); color: #fff; padding: 8px 12px; border-radius: 3px; outline: none; font-size: 0.8rem; }
+        .db-search:focus { border-color: #ff3333; }
+        
+        .table-container { flex: 1; overflow-y: auto; }
+        .data-table { width: 100%; border-collapse: collapse; font-family: 'Segoe UI', sans-serif; text-align: left; }
+        .data-table th { position: sticky; top: 0; background-color: rgba(20, 0, 0, 0.95); color: #ff3333; padding: 10px; font-size: 0.7rem; border-bottom: 1px solid rgba(255,0,51,0.5); }
+        .data-table td { padding: 10px; color: #e0e0e0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.75rem; }
+        .data-table tr:hover td { background-color: rgba(255,0,51,0.08); }
+        .status-badge { padding: 2px 6px; border-radius: 2px; font-size: 0.6rem; font-weight: bold; border: 1px solid; }
+        .status-active { color: #00ffcc; border-color: #00ffcc; background: rgba(0,255,204,0.1);}
+        .status-flagged { color: #ff3333; border-color: #ff3333; background: rgba(255,51,51,0.1);}
+
+        /* --- VIEW 3: GIG MODERATION --- */
+        .mod-split { display: grid; grid-template-columns: 1fr 1.2fr 1.5fr; gap: 15px; flex: 1; min-height: 0; }
+        
+        .queue-list { padding: 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px;}
+        .mod-queue-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 8px; border-radius: 2px; cursor: pointer; transition: all 0.2s; border-left: 2px solid #555;}
+        .mod-queue-item h4 { margin: 0 0 2px 0; color: #fff; font-family: 'Segoe UI', sans-serif; font-size: 0.8rem;}
+        .mod-queue-item p { margin: 0; font-size: 0.65rem; color: #888; }
+        .mod-queue-item:hover { background: rgba(255, 0, 51, 0.1); border-color: rgba(255,0,51,0.5); }
+        .mod-queue-item.selected { background: rgba(255, 0, 51, 0.15); border-color: #ff3333; border-left-color: #ff3333; }
+
+        .inspection-terminal { padding: 15px; display: flex; flex-direction: column; overflow-y: auto; font-family: 'Segoe UI', sans-serif; flex: 1;}
+        .empty-inspection { text-align: center; color: #555; margin: auto; font-family: 'Courier New', Courier, monospace; font-size: 0.75rem; letter-spacing: 1px;}
+        .inspect-content { display: none; flex-direction: column; height: 100%;}
+        .inspect-content.active { display: flex; animation: fadeIn 0.3s; }
+        
+        .inspect-title { font-size: 1.1rem; color: #fff; margin: 0 0 5px 0; }
+        .inspect-meta { display: flex; justify-content: space-between; color: #888; font-size: 0.7rem; margin-bottom: 10px; border-bottom: 1px solid rgba(255,0,51,0.3); padding-bottom: 8px;}
+        .inspect-budget { color: #00ffcc; font-family: 'Courier New'; font-weight: bold; font-size: 0.9rem;}
+        .inspect-desc { color: #bbb; line-height: 1.4; margin-bottom: 15px; font-size: 0.75rem;}
+        .tag-container { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 15px; }
+        .inspect-tag { background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 2px; font-size: 0.65rem; color: #fff; border: 1px solid #444;}
+        .poster-card { background: rgba(0,0,0,0.5); border: 1px solid #333; padding: 8px; border-radius: 2px; margin-top: auto; border-left: 2px solid #ff3333;}
+        .poster-card h5 { margin: 0 0 2px 0; color: #ff3333; font-size: 0.65rem;}
+        .poster-card p { margin: 0; color: #aaa; font-size: 0.65rem;}
+        .inspect-actions { display: flex; gap: 10px; margin-top: 10px;}
+
+        .bids-container { padding: 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        .bid-card { background: rgba(0,0,0,0.6); border: 1px solid #333; border-radius: 2px; padding: 10px; display: flex; flex-direction: column; gap: 6px; border-left: 2px solid #555;}
+        .bid-card-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; padding-bottom: 5px;}
+        .bid-operative { color: #00ffcc; font-weight: bold; font-family: 'Courier New'; font-size: 0.75rem;}
+        .bid-amount { color: #fff; font-weight: bold; font-size: 0.85rem;}
+        .bid-pitch { color: #aaa; font-size: 0.7rem; font-family: 'Segoe UI'; font-style: italic; line-height: 1.3;}
+        .bid-timeline { font-size: 0.65rem; color: #777; }
+        .bid-actions { display: flex; gap: 6px; margin-top: 5px; }
+
+        /* --- VIEW 4: SECURITY PROTOCOLS --- */
+        .security-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 15px; flex: 1; min-height: 0; }
+        
+        .lockdown-panel { grid-column: 1 / -1; display: flex; gap: 15px; align-items: center; background: rgba(255,0,0,0.05); padding: 15px; border: 1px solid rgba(255,0,0,0.3); border-left: 4px solid #ff0000; }
+        .lockdown-btn { flex: 1; background: rgba(255,0,0,0.1); border: 1px solid #ff0000; color: #ff0000; font-weight: 900; padding: 15px; cursor: pointer; letter-spacing: 3px; transition: all 0.2s; font-size: 1rem; }
+        .lockdown-btn:hover { background: #ff0000; color: #000; box-shadow: 0 0 20px #ff0000; }
+        
+        .sec-input-group { flex: 1; display: flex; gap: 10px; }
+        .sec-input-group input { flex: 1; background: #000; border: 1px solid #444; color: #fff; padding: 8px 12px; outline: none; font-size: 0.8rem; }
+        .sec-input-group input:focus { border-color: #ff3333; }
+        
+        .trace-log { padding: 10px; overflow-y: auto; font-size: 0.7rem; line-height: 1.5; color: #aaa; font-family: 'Courier New'; }
+        .trace-line { margin-bottom: 3px; border-bottom: 1px dashed #222; padding-bottom: 2px; }
+        .trace-ip { color: #00ffcc; } .trace-loc { color: #ffaa00; }
+
+        /* --- VIEW 5: ANALYTICS --- */
+        .analytics-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 15px; flex: 1; min-height: 0; }
+        .chart-wrapper { padding: 20px; display: flex; flex-direction: column; flex: 1;}
+        .chart-bars { flex: 1; display: flex; align-items: flex-end; justify-content: space-around; border-bottom: 1px solid #444; border-left: 1px solid #444; padding-bottom: 0; margin-top: 15px; }
+        .bar-col { width: 30px; background: linear-gradient(to top, rgba(255,51,51,0.2), #ff3333); transition: height 0.8s ease; position: relative; }
+        .bar-col span { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.65rem; color: #888; }
+        .bar-col.safe { background: linear-gradient(to top, rgba(0,255,204,0.2), #00ffcc); }
+        
+        .server-list { padding: 15px; overflow-y: auto; }
+        .server-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.75rem; border-bottom: 1px solid #222; padding-bottom: 5px;}
+        .server-name { color: #fff; font-family: 'Segoe UI';}
+        .server-load { font-weight: bold; transition: color 0.5s ease;}
+
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,0,51,0.4); }
+        ::-webkit-scrollbar-thumb:hover { background: #ff3333; }
+    </style>
+</head>
+<body>
+
+    <div id="custom-sprite-cursor"></div>
+
+    <div class="admin-container">
+        
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <img src="ullicrack-removebg.png" alt="Ulli Crack Logo" onerror="this.style.display='none'; this.parentNode.innerHTML='<h2 style=\'color:#ff3333; margin:0; font-family:sans-serif;\'>ULLI CRACK</h2>';">
+                <div class="system-status"><div class="status-dot"></div> GOD MODE SYS_ON</div>
+            </div>
+
+            <div class="nav-menu">
+                <a class="nav-link active" data-target="view-dashboard"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg> Command Center</a>
+                <a class="nav-link" data-target="view-database"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> User Database</a>
+                <a class="nav-link" data-target="view-moderation"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Gig Moderation</a>
+                <a class="nav-link" data-target="view-security"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg> Security Protocols</a>
+                <a class="nav-link" data-target="view-analytics"><svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg> Analytics Traffic</a>
+            </div>
+
+            <div class="user-profile-widget">
+                <div class="avatar">S</div>
+                <div class="user-info">
+                    <p class="user-name">Shahul</p>
+                    <p class="user-role">OWNER // L-0</p>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            
+            <div class="top-bar">
+                <h1 id="page-title">COMMAND CENTER</h1>
+                <div class="live-clock" id="live-clock">00:00:00:00</div>
+            </div>
+
+            <!-- VIEW 1: COMMAND CENTER -->
+            <div class="view-section active-view" id="view-dashboard">
+                <div class="cc-metrics-grid">
+                    <div class="cc-metric-card"><div class="cc-metric-header"><span>ACTIVE NODES</span><span class="cc-pulse-dot green"></span></div><div class="cc-metric-value" id="cc-total-users">000</div><div class="cc-metric-sub positive">Sync Optimal</div></div>
+                    <div class="cc-metric-card"><div class="cc-metric-header"><span>MISSIONS LIVE</span><span class="cc-pulse-dot green"></span></div><div class="cc-metric-value" id="cc-total-gigs">000</div><div class="cc-metric-sub positive">Routing Secure</div></div>
+                    <div class="cc-metric-card"><div class="cc-metric-header"><span>PENDING BIDS</span><span class="cc-pulse-dot red"></span></div><div class="cc-metric-value" id="cc-total-bids">000</div><div class="cc-metric-sub negative">Awaiting Review</div></div>
+                    <div class="cc-metric-card"><div class="cc-metric-header"><span>LATENCY</span><span class="cc-pulse-dot green"></span></div><div class="cc-metric-value" id="cc-latency">12ms</div><div class="cc-metric-sub positive">Encryption L-0</div></div>
+                </div>
+
+                <div class="cc-middle-split">
+                    <div class="panel">
+                        <div class="panel-header"><span>GLOBAL NODE MATRIX</span><span>LIVE</span></div>
+                        <div class="cc-matrix-container">
+                            <div class="cc-grid-overlay"></div>
+                            <div class="cc-node" style="top:20%; left:30%;"></div>
+                            <div class="cc-node" style="top:50%; left:70%;"></div>
+                            <div class="cc-node" style="top:80%; left:40%;"></div>
+                            <div class="cc-node" style="top:30%; left:80%; box-shadow: 0 0 10px #ff3333; background: #ff3333;"></div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header"><span>SYSTEM INTEGRITY</span><span>V 2.4</span></div>
+                        <div class="cc-integrity-container">
+                            <div class="cc-bar-group"><div class="cc-bar-labels"><span>CPU LOAD</span><span id="cc-cpu-val">24%</span></div><div class="cc-progress-track"><div class="cc-progress-fill" id="cc-cpu-bar" style="width: 24%;"></div></div></div>
+                            <div class="cc-bar-group"><div class="cc-bar-labels"><span>MEMORY ALLOC</span><span id="cc-mem-val">41%</span></div><div class="cc-progress-track"><div class="cc-progress-fill" id="cc-mem-bar" style="width: 41%;"></div></div></div>
+                            <div class="cc-bar-group"><div class="cc-bar-labels"><span>FIREWALL</span><span id="cc-fire-val">8%</span></div><div class="cc-progress-track"><div class="cc-progress-fill green" id="cc-fire-bar" style="width: 8%;"></div></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel cc-terminal-panel">
+                    <div class="panel-header"><span>ROOT EVENT TERMINAL</span><button class="btn-mini reject" onclick="document.getElementById('cc-master-terminal').innerHTML=''">[ CLEAR ]</button></div>
+                    <div class="cc-terminal-feed" id="cc-master-terminal"></div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: USER DATABASE -->
+            <div class="view-section" id="view-database">
+                <div class="db-search-bar">
+                    <input type="text" class="db-search" placeholder="Search Vector ID...">
+                    <button class="btn-mini action">EXPORT LOG</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead><tr><th>SYS_ID</th><th>VECTOR</th><th>CLEARANCE</th><th>AUTH</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+                        <tbody id="live-user-table-body">
+                            <tr><td>#000001</td><td><strong>Shahul</strong><br><span style="color:#888;">contact@ullicrack.com</span></td><td style="color:#ff3333; font-weight:bold;">LEVEL 0</td><td>Passkey</td><td><span class="status-badge status-active">ACTIVE</span></td><td><span style="color:#555;">[ IMMUTABLE ]</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VIEW 3: GIG MODERATION -->
+            <div class="view-section" id="view-moderation">
+                <div class="mod-split">
+                    <div class="panel">
+                        <div class="panel-header"><span>1. MISSION QUEUE</span><span id="queue-count" style="color: #00ffcc;">0</span></div>
+                        <div class="queue-list" id="mod-queue-list"><p style="text-align:center; color:#555;">Waiting...</p></div>
+                    </div>
+                    
+                    <div class="panel">
+                        <div class="panel-header"><span>2. DOSSIER</span><span>AWAITING</span></div>
+                        <div class="inspection-terminal" id="inspection-terminal">
+                            <div class="empty-inspection" id="empty-state">[ SELECT GIG ]</div>
+                            <div class="inspect-content" id="active-state">
+                                <h2 class="inspect-title" id="gig-title">Title</h2>
+                                <div class="inspect-meta"><span>LIVE DB</span><span class="inspect-budget" id="gig-budget">$0</span></div>
+                                <div class="tag-container" id="gig-tags"></div>
+                                <p class="inspect-desc" id="gig-desc">Desc...</p>
+                                <div class="poster-card"><h5>POSTER ID</h5><p id="gig-poster-info">User Info</p></div>
+                                <div class="inspect-actions"><button class="btn-mini reject" style="flex:1" onclick="processGig('REJECT')">[ PURGE ]</button></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header"><span style="color:#00ffcc;">3. INTERCEPTED BIDS</span></div>
+                        <div class="bids-container" id="bids-container"><div class="empty-inspection">[ SELECT GIG ]</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 4: SECURITY PROTOCOLS -->
+            <div class="view-section" id="view-security">
+                <div class="security-grid">
+                    <div class="lockdown-panel">
+                        <button class="lockdown-btn" onclick="alert('LOCKDOWN INITIATED.')">INITIATE FULL SYSTEM LOCKDOWN</button>
+                        <div class="sec-input-group">
+                            <input type="text" id="ban-ip-input" placeholder="IP Vector to Ban (e.g. 192.168.1.1)">
+                            <button class="btn-mini reject" onclick="executeBan()">EXECUTE BAN</button>
+                        </div>
+                    </div>
+                    
+                    <div class="panel">
+                        <div class="panel-header"><span style="color:#ff3333;">DEFLECTED THREATS</span><span>LIVE</span></div>
+                        <div class="queue-list">
+                            <div class="mod-queue-item" style="border-left-color: #ff3333;">
+                                <h4 style="color:#ff3333;">Brute Force Attempt</h4>
+                                <p>Vector: 192.168.1.44 • Blocked</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header"><span>LIVE IP TRACE ROUTE</span></div>
+                        <div class="trace-log" id="trace-log">
+                            <div class="trace-line"><span class="trace-ip">10.0.0.1</span> -> CONNECT -> <span class="trace-loc">US-EAST</span> [OK]</div>
+                            <div class="trace-line"><span class="trace-ip">192.168.1.44</span> -> CONNECT -> <span class="trace-loc">UNKNOWN</span> <span style="color:#ff3333">[REJECTED]</span></div>
+                            <div class="trace-line"><span class="trace-ip">172.16.254.1</span> -> PING -> <span class="trace-loc">EU-WEST</span> [OK]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 5: ANALYTICS -->
+            <div class="view-section" id="view-analytics">
+                <div class="analytics-grid">
+                    <div class="panel">
+                        <div class="panel-header"><span>GLOBAL BANDWIDTH (RPM)</span></div>
+                        <div class="chart-wrapper">
+                            <div class="chart-bars" id="live-chart-bars">
+                                <div class="bar-col safe" style="height: 30%;"><span>30k</span></div>
+                                <div class="bar-col safe" style="height: 50%;"><span>50k</span></div>
+                                <div class="bar-col safe" style="height: 40%;"><span>40k</span></div>
+                                <div class="bar-col safe" style="height: 70%;"><span>70k</span></div>
+                                <div class="bar-col safe" style="height: 60%;"><span>60k</span></div>
+                                <div class="bar-col" style="height: 90%;"><span>90k</span></div>
+                                <div class="bar-col safe" style="height: 65%;"><span>65k</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header"><span>NODE ALLOCATION</span></div>
+                        <div class="server-list" id="live-server-list">
+                            <div class="server-row"><span class="server-name">Firebase-US-East</span><span class="server-load">42%</span></div>
+                            <div class="server-row"><span class="server-name">Firebase-EU-West</span><span class="server-load">28%</span></div>
+                            <div class="server-row"><span class="server-name">Firebase-AP-South</span><span class="server-load">75%</span></div>
+                            <div class="server-row"><span class="server-name">Auth-Token-Relay</span><span class="server-load">12%</span></div>
+                            <div class="server-row"><span class="server-name">DB-Sync-Cluster-1</span><span class="server-load">33%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- UI Logic & Analytics Simulation -->
+    <script>
+        const customSpriteCursor = document.getElementById('custom-sprite-cursor');
+        window.addEventListener('mousemove', (e) => { customSpriteCursor.style.left = e.clientX + 'px'; customSpriteCursor.style.top = e.clientY + 'px'; });
+        document.body.addEventListener('mouseover', (e) => { if (e.target.closest('button, a, .mod-queue-item, tr, .lockdown-btn')) customSpriteCursor.classList.add('action-active'); });
+        document.body.addEventListener('mouseout', (e) => { if (e.target.closest('button, a, .mod-queue-item, tr, .lockdown-btn')) customSpriteCursor.classList.remove('action-active'); });
+
+        const navLinks = document.querySelectorAll('.nav-link[data-target]');
+        const viewSections = document.querySelectorAll('.view-section');
+        const pageTitle = document.getElementById('page-title');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                pageTitle.textContent = this.textContent.trim().toUpperCase();
+                viewSections.forEach(section => section.classList.remove('active-view'));
+                document.getElementById(this.getAttribute('data-target')).classList.add('active-view');
+            });
+        });
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}:${String(Math.floor(now.getMilliseconds() / 10)).padStart(2, '0')}`;
+            requestAnimationFrame(updateClock);
+        }
+        updateClock();
+
+        const terminal = document.getElementById('cc-master-terminal');
+        window.ccLog = function(msg, level = 'info') {
+            const t = new Date();
+            const timeStr = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}:${String(t.getSeconds()).padStart(2, '0')}`;
+            const hex = '0x' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0').toUpperCase();
+            let c = ''; if(level==='warn') c='log-warn'; if(level==='crit') c='log-crit';
+            if(terminal) {
+                terminal.insertAdjacentHTML('beforeend', `<div class="log-row ${c}"><span class="log-time">[${timeStr}]</span><span class="log-hex">${hex}</span><span class="log-msg">${msg}</span></div>`);
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+        };
+
+        // System Integrity & Analytics Animations
+        setInterval(() => {
+            // Command Center Integrity Bars
+            document.getElementById('cc-cpu-val').textContent = (Math.floor(Math.random() * 70) + 15) + '%';
+            document.getElementById('cc-cpu-bar').style.width = document.getElementById('cc-cpu-val').textContent;
+            document.getElementById('cc-latency').textContent = (Math.floor(Math.random() * 15) + 8) + 'ms';
+            
+            // Security Trace Log Simulator
+            if(Math.random() > 0.7) {
+                const tl = document.getElementById('trace-log');
+                const fakeIp = `192.168.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+                tl.insertAdjacentHTML('beforeend', `<div class="trace-line"><span class="trace-ip">${fakeIp}</span> -> HEARTBEAT -> <span class="trace-loc">NODE</span> [OK]</div>`);
+                tl.scrollTop = tl.scrollHeight;
+            }
+
+            // Analytics Chart Bars Animation
+            const bars = document.querySelectorAll('#live-chart-bars .bar-col');
+            bars.forEach(bar => {
+                const newHeight = Math.floor(Math.random() * 65) + 25; 
+                bar.style.height = newHeight + '%';
+                bar.querySelector('span').textContent = newHeight + 'k';
+                if(newHeight > 80) {
+                    bar.classList.remove('safe');
+                } else {
+                    bar.classList.add('safe');
+                }
+            });
+
+            // Analytics Server Allocation Animation
+            const serverLoads = document.querySelectorAll('#live-server-list .server-load');
+            serverLoads.forEach(load => {
+                const currentVal = parseInt(load.textContent);
+                const shift = Math.floor(Math.random() * 15) - 7; // Fluctuate up or down
+                let newVal = currentVal + shift;
+                if(newVal < 5) newVal = 5;
+                if(newVal > 98) newVal = 98;
+                
+                load.textContent = newVal + '%';
+                load.style.color = newVal > 85 ? '#ff3333' : (newVal > 60 ? '#ffaa00' : '#00ffcc');
+            });
+
+        }, 2500);
+
+        window.escapeHTML = function(str) { return str ? str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag])) : ''; };
+    </script>
+
+    <!-- FIREBASE Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, deleteDoc, doc, updateDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCIPM51UU1RDYy-70rbzYBrWa-SQpfHJek",
+            authDomain: "ulli-crack-network.firebaseapp.com",
+            projectId: "ulli-crack-network",
+            storageBucket: "ulli-crack-network.firebasestorage.app",
+            messagingSenderId: "13967788691",
+            appId: "1:13967788691:web:8034f421e25f117214db66",
+            measurementId: "G-7MTH1PQ61E"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        signInAnonymously(auth).then(() => window.ccLog("Firebase backend link established.", "info")).catch(err => window.ccLog("DB Auth Failed.", "crit"));
+
+        // 1. USER DB
+        onSnapshot(collection(db, 'users'), (snapshot) => {
+            const tbody = document.getElementById('live-user-table-body');
+            let count = 0;
+            const immutableRow = tbody.firstElementChild.outerHTML;
+            tbody.innerHTML = immutableRow; 
+
+            snapshot.forEach(docSnap => {
+                const data = docSnap.data(); count++;
+                let badgeClass = data.status === 'SUSPENDED' ? "status-flagged" : "status-active";
+                let bg = data.status === 'SUSPENDED' ? 'style="background-color: rgba(255, 51, 51, 0.05);"' : '';
+
+                tbody.innerHTML += `
+                    <tr ${bg}>
+                        <td>#${data.uid.substring(0,6).toUpperCase()}</td>
+                        <td><strong>${window.escapeHTML(data.name)}</strong></td>
+                        <td>${window.escapeHTML(data.clearance)}</td>
+                        <td>${window.escapeHTML(data.authMethod)}</td>
+                        <td><span class="status-badge ${badgeClass}">${window.escapeHTML(data.status)}</span></td>
+                        <td>
+                            <button class="btn-mini reject" onclick="suspendOp('${data.uid}', '${data.status}')">${data.status === 'SUSPENDED' ? 'RES' : 'SUSP'}</button>
+                            <button class="btn-mini reject" style="background:rgba(255,51,51,0.2);" onclick="purgeOp('${data.uid}')">PURGE</button>
+                        </td>
+                    </tr>`;
+            });
+            document.getElementById('cc-total-users').textContent = String(count).padStart(3, '0');
+        });
+
+        window.suspendOp = async function(uid, curr) {
+            const ns = curr === 'SUSPENDED' ? 'ACTIVE' : 'SUSPENDED';
+            await updateDoc(doc(db, 'users', uid), { status: ns });
+            window.ccLog(`Operative [${uid.substring(0,6)}] status: ${ns}.`, 'warn');
+        };
+        window.purgeOp = async function(uid) {
+            await deleteDoc(doc(db, 'users', uid));
+            window.ccLog(`Operative [${uid.substring(0,6)}] PURGED.`, 'crit');
+        };
+
+        // 2. GIGS & BIDS
+        window.liveGigsDB = {};
+        window.liveBidsArray = []; 
+        window.currentlySelectedGigId = null;
+
+        onSnapshot(collection(db, 'bids'), (snapshot) => {
+            window.liveBidsArray = [];
+            snapshot.forEach(docSnap => window.liveBidsArray.push({ id: docSnap.id, ...docSnap.data() }));
+            document.getElementById('cc-total-bids').textContent = String(window.liveBidsArray.length).padStart(3, '0');
+            if(window.currentlySelectedGigId) window.renderBidsForGig(window.currentlySelectedGigId);
+        });
+
+        onSnapshot(collection(db, 'gigs'), (snapshot) => {
+            const queueList = document.getElementById('mod-queue-list');
+            if(queueList) queueList.innerHTML = ''; 
+            let count = 0; window.liveGigsDB = {}; 
+
+            snapshot.forEach(docSnap => {
+                const gig = docSnap.data(); const gigId = docSnap.id;
+                window.liveGigsDB[gigId] = gig; count++;
+                if(queueList) queueList.innerHTML += `<div class="mod-queue-item" onclick="loadGigDetails('${gigId}', this)"><h4>${window.escapeHTML(gig.title)}</h4><p>ID: ${gigId.substring(0,6)}</p></div>`;
+            });
+            if(count === 0 && queueList) queueList.innerHTML = `<p style="text-align:center; color:#555;">Queue empty.</p>`;
+            
+            const queueCountEl = document.getElementById('queue-count');
+            if(queueCountEl) queueCountEl.textContent = `${count}`;
+            document.getElementById('cc-total-gigs').textContent = String(count).padStart(3, '0');
+        });
+
+        window.loadGigDetails = function(gigId, element) {
+            document.querySelectorAll('.mod-queue-item').forEach(item => item.classList.remove('selected'));
+            if(element) element.classList.add('selected');
+            window.currentlySelectedGigId = gigId;
+
+            const gig = window.liveGigsDB[gigId];
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('active-state').classList.add('active');
+            
+            document.getElementById('gig-title').textContent = gig.title;
+            document.getElementById('gig-budget').textContent = '$' + gig.budget;
+            document.getElementById('gig-desc').textContent = gig.desc;
+            document.getElementById('gig-poster-info').textContent = gig.posterId.substring(0,8);
+            document.getElementById('gig-tags').innerHTML = (gig.tags||[]).map(t => `<span class="inspect-tag">${window.escapeHTML(t.trim())}</span>`).join('');
+
+            window.renderBidsForGig(gigId);
+        };
+
+        window.renderBidsForGig = function(gigId) {
+            const container = document.getElementById('bids-container');
+            container.innerHTML = '';
+            const relatedBids = window.liveBidsArray.filter(b => b.gigId === gigId);
+            
+            if(relatedBids.length === 0) {
+                container.innerHTML = `<div class="empty-inspection">[ NO BIDS YET ]</div>`;
+                return;
+            }
+
+            relatedBids.forEach(bid => {
+                let border = "#444";
+                if(bid.status === "ACCEPTED") border = "#00ffcc";
+                if(bid.status === "REJECTED") border = "#ff3333";
+
+                container.innerHTML += `
+                    <div class="bid-card" style="border-color: ${border};">
+                        <div class="bid-card-top"><span class="bid-operative">${window.escapeHTML(bid.bidderName)}</span><span class="bid-amount">$${window.escapeHTML(bid.bidAmount)}</span></div>
+                        <span class="bid-timeline">Time: ${window.escapeHTML(bid.timeline)} | Stat: <span style="color:${border}">${bid.status}</span></span>
+                        <p class="bid-pitch">"${window.escapeHTML(bid.pitch)}"</p>
+                        <div class="bid-actions">
+                            <button class="btn-mini approve" onclick="updateBid('${bid.id}', 'ACCEPTED')">ACC</button>
+                            <button class="btn-mini reject" onclick="updateBid('${bid.id}', 'REJECTED')">REJ</button>
+                        </div>
+                    </div>`;
+            });
+        };
+
+        window.processGig = async function(action) {
+            if(!window.currentlySelectedGigId) return;
+            if(action === 'REJECT') {
+                await deleteDoc(doc(db, 'gigs', window.currentlySelectedGigId));
+                window.ccLog(`Mission [${window.currentlySelectedGigId.substring(0,6)}] PURGED.`, 'crit');
+            }
+            window.currentlySelectedGigId = null;
+            document.getElementById('active-state').classList.remove('active');
+            document.getElementById('empty-state').style.display = 'block';
+            document.getElementById('bids-container').innerHTML = `<div class="empty-inspection">[ SELECT GIG ]</div>`;
+        };
+
+        window.updateBid = async function(bidId, status) {
+            await updateDoc(doc(db, 'bids', bidId), { status: status });
+            let level = status === 'ACCEPTED' ? 'info' : 'warn';
+            window.ccLog(`Bid [${bidId.substring(0,6)}] -> ${status}.`, level);
+        };
+
+        // 3. EXECUTE BAN LOGIC
+        window.executeBan = async function() {
+            const inputEl = document.getElementById('ban-ip-input');
+            const ipVector = inputEl.value.trim();
+            
+            if (!ipVector) {
+                window.ccLog("Ban execution failed: Target IP vector missing.", "warn");
+                return;
+            }
+
+            try {
+                // Log ban to a 'banned_ips' collection in Firebase
+                await addDoc(collection(db, 'banned_ips'), {
+                    ip: ipVector,
+                    timestamp: serverTimestamp(),
+                    bannedBy: 'God_Mode_Admin'
+                });
+                
+                window.ccLog(`IP VECTOR [${ipVector}] BLACKLISTED AND DISCONNECTED.`, 'crit');
+                inputEl.value = ''; // clear the input after ban
+            } catch(e) {
+                console.error("Ban error:", e);
+                window.ccLog(`Database error executing ban on [${ipVector}].`, "warn");
+            }
+        };
+    </script>
+</body>
+</html>
